@@ -2,6 +2,8 @@ package com.krikbuzz.websocket;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.krikbuzz.ai.CommentaryService;
+import com.krikbuzz.ai.InningsSummaryService;
 import com.krikbuzz.match.BallDtos.BallDto;
 import com.krikbuzz.match.BallEventPublisher;
 import com.krikbuzz.prediction.PredictionScoringService;
@@ -23,19 +25,26 @@ public class WebSocketBallEventPublisher implements BallEventPublisher {
     private final WsSessionRegistry registry;
     private final ObjectMapper objectMapper;
     private final PredictionScoringService predictionScoringService;
+    private final CommentaryService commentaryService;
+    private final InningsSummaryService inningsSummaryService;
 
     public WebSocketBallEventPublisher(
             WsSessionRegistry registry,
             ObjectMapper objectMapper,
-            PredictionScoringService predictionScoringService
+            PredictionScoringService predictionScoringService,
+            CommentaryService commentaryService,
+            InningsSummaryService inningsSummaryService
     ) {
         this.registry = registry;
         this.objectMapper = objectMapper;
         this.predictionScoringService = predictionScoringService;
+        this.commentaryService = commentaryService;
+        this.inningsSummaryService = inningsSummaryService;
     }
 
     @Override
     public void onBallCommitted(BallDto ball, boolean overCompleted, boolean inningsCompleted, boolean matchCompleted) {
+        // 1) Broadcast live ball FIRST so clients always receive it immediately (<100ms).
         try {
             String json = objectMapper.writeValueAsString(ball);
             registry.broadcastBall(ball.matchId(), ball.seq(), json);
@@ -45,12 +54,19 @@ public class WebSocketBallEventPublisher implements BallEventPublisher {
             log.error("Failed to serialize ball event match={} seq={}", ball.matchId(), ball.seq(), ex);
         }
 
+        // 2) Score completed over/innings predictions and push live leaderboard.
         if (overCompleted || inningsCompleted) {
             try {
                 predictionScoringService.scoreOverAndBroadcast(ball);
             } catch (Exception ex) {
                 log.error("Failed to score predictions match={} over={}", ball.matchId(), ball.over(), ex);
             }
+        }
+
+        // 3) Generate AI commentary & innings summary asynchronously (never blocks live feed).
+        commentaryService.generateAndBroadcastAsync(ball);
+        if (inningsCompleted) {
+            inningsSummaryService.generateAndBroadcastAsync(ball.matchId(), ball.cycle(), ball.innings());
         }
     }
 }
