@@ -1,86 +1,88 @@
-# Krikbuzz Live (Phase 1)
+# Krikbuzz Live
 
-Real-time cricket match centre backend built with **Java Spring Boot 3**, **Spring Security + JWT**, **Flyway**, and **PostgreSQL** (with a zero-install **H2 PostgreSQL-mode** `local` profile so you can run immediately before installing Docker/Postgres).
+Real-time cricket match centre built with **Java Spring Boot 3**, **raw WebSockets**, **Flyway + PostgreSQL** *(with zero-install H2 PostgreSQL-mode `local` profile)*, **grounded AI** *(Gemini / Groq / OpenRouter + deterministic fallbacks)*, and a **mobile-first React + Vite + TypeScript + Tailwind PWA**.
 
-## What is included in Phase 1
-- `GET /api/health` → `{ "status": "ok" }`
-- `POST /api/auth/signup` `{ email, password, name }` → `201` `{ token, user }` (always assigns role `fan`, rejects duplicates with `409`)
-- `POST /api/auth/login` `{ email, password }` → `200` `{ token, user }` (`401` on invalid credentials)
-- `GET /api/auth/me` → `200` `{ user }` (Bearer JWT required)
-- `GET /api/matches` and `GET /api/matches/{id}` → returns seeded `demo` match
-- `POST /api/matches/{id}/simulate` → server-enforced `ADMIN` role (`401` unauthenticated, `403` for `fan`, `501` stub for `admin` until Phase 2 ball engine)
-- Flyway schema migration (`V1__init.sql`) creating `users` and `matches`
-- Automatic idempotent seeding of `admin@krikbuzz.live` / `Admin@12345` and match `demo`
-- `docker-compose.yml` for PostgreSQL 16 and Redis 7 (ready for Phase 2+ and multi-instance scaling)
-- Contract test suite (`Phase1ContractTest`) covering health, signup role safety, duplicate email, login, JWT auth, and admin route protection
+## Features Completed
+
+- **M1 Auth & Roles:** Signup/login with BCrypt + JWT Bearer tokens; roles `fan` and `admin` strictly enforced on the server (public signup always assigns `fan`).
+- **M2 Live Feed & Scorecard:** Sequenced deliveries with `UNIQUE(match_id, seq)` and `PESSIMISTIC_WRITE` row locking; accurate overs/run-rate math (legal balls only); auto-looping `demo` ball simulator every 2.5s (strictly increasing `seq` across cycles).
+- **M3 Realtime WebSocket Hub:** Raw JSON WebSocket at `/ws?matchId=<id>&since=<seq>` (no STOMP); subscribe-first replay buffer guarantees missed balls arrive in order before live ones with zero duplicates; **50 concurrent clients measured at 52 ms max latency** (`< 1s` target).
+- **M4 Predictions & Leaderboard:** Over run buckets (`0-5`, `6-10`, `11+`), locked when the over starts (`409`), no duplicate predictions (`409`), automatic scoring (`10` exact / `3` adjacent / `0` opposite), live WebSocket leaderboard pushes.
+- **M5 Fan Chat:** Realtime match chat, sliding-window **5 messages / 10 seconds** rate limiter (`429`), two-stage moderation returning **`422`** on abuse before persisting or broadcasting.
+- **M6 Grounded AI:**
+  - Async non-blocking 1-line commentary per ball (`aiExecutor` never blocks live feed) with deterministic factual fallback.
+  - `MatchFactsBuilder` computes exact batting/bowling/extras/boundary/wicket aggregates in Java; `POST /api/matches/{id}/ask` answers strictly from stored facts and refuses out-of-scope questions (`grounded: false`).
+- **M7 Mobile-First Web Client:** Responsive stadium-dark UI with `aria-live="polite"` scoreboard, bottom mobile tabs / 2-column desktop layout, WS status badge, loading/empty/error states, keyboard-accessible auth modal, admin simulate toolbar.
+- **G2 Innings Summary:** Async 3-highlight innings summary persisted and pushed when an innings ends (`GET /api/matches/{id}/summaries`).
+- **Bonus Features Included:**
+  - **Offline PWA Scorecard:** Service worker caches app shell + `localStorage` caches latest match snapshot & recent balls (`OFFLINE · CACHED` badge).
+  - **Voice "Ask the Match":** Browser `SpeechRecognition` microphone input + optional `speechSynthesis` read-aloud toggle.
 
 ## Project Structure
 ```text
 e:\KrikBuzz\
+├── docker-compose.yml       # PostgreSQL 16 + Redis 7 (optional for local dev)
 ├── .env.example
-├── .gitignore
-├── docker-compose.yml
-├── README.md
-└── backend/
-    ├── pom.xml
-    ├── .mvn/wrapper/maven-wrapper.properties
-    └── src/
-        ├── main/
-        │   ├── java/com/krikbuzz/
-        │   │   ├── KrikbuzzApplication.java
-        │   │   ├── auth/      # Role, UserEntity, UserRepository, AuthDtos, AuthPrincipal, JwtService, JwtAuthFilter, AuthService, AuthController
-        │   │   ├── common/    # ApiError, ApiException, GlobalExceptionHandler
-        │   │   ├── config/    # AppProperties, SecurityConfig
-        │   │   ├── health/    # HealthController
-        │   │   ├── match/     # MatchEntity, MatchRepository, MatchSummaryDto, MatchController
-        │   │   └── seed/      # DataSeeder
-        │   └── resources/
-        │       ├── application.yml
-        │       ├── application-local.yml
-        │       ├── application-postgres.yml
-        │       └── db/migration/V1__init.sql
-        └── test/
-            ├── java/com/krikbuzz/Phase1ContractTest.java
-            └── resources/application-test.yml
+├── backend/                 # Java 21 / Spring Boot 3.5 + Flyway (V1..V5) + JUnit 5 tests
+└── frontend/                # React 18 + Vite + TypeScript + Tailwind + PWA
 ```
 
-## Quick Start (Zero-Install Local Mode)
+## Run Locally (Two Terminals)
 
-Default profile is `local` (embedded H2 database in PostgreSQL compatibility mode stored in `backend/data/krikbuzz`).
-
+### Terminal 1 — Backend (`http://localhost:8080`)
+Uses zero-install `local` profile (H2 in PostgreSQL compatibility mode):
 ```powershell
-cd e:\KrikBuzz\backend
-mvn test
-mvn spring-boot:run
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-26"
+& "C:\Users\Ayush1\.m2\wrapper\dists\apache-maven-3.10.3-bin\6peav3cc9tsvr1impa9rhdop5n\apache-maven-3.10.3\bin\mvn.cmd" -f e:\KrikBuzz\backend\pom.xml spring-boot:run
+```
+Seeded admin account: **`admin@krikbuzz.live` / `Admin@12345`**
+
+To enable live LLM responses (optional — works offline with deterministic fallbacks):
+```powershell
+$env:LLM_PROVIDER = "gemini"     # or "groq" or "openrouter"
+$env:LLM_API_KEY = "your-api-key"
 ```
 
-> If you don't have Maven installed globally, install it on Windows with:
-> `winget install Apache.Maven` (or run `.\mvnw.cmd test` once the Maven Wrapper files are generated).
-
-### Switching to PostgreSQL + Redis (Docker)
-Once Docker Desktop is installed:
+To switch to PostgreSQL via Docker:
 ```powershell
-cd e:\KrikBuzz
 docker compose up -d
-cd backend
 $env:SPRING_PROFILES_ACTIVE = "postgres"
-mvn spring-boot:run
 ```
 
-## Verify Endpoints
+### Terminal 2 — Frontend (`http://localhost:5173`)
 ```powershell
-# Health
-curl http://localhost:8080/api/health
+cd e:\KrikBuzz\frontend
+npm install
+npm run dev
+```
+Open **http://localhost:5173** on your browser (Vite proxies `/api` and `/ws` directly to `localhost:8080`).
 
-# Seeded match
-curl http://localhost:8080/api/matches
+## Run Automated Tests
+```powershell
+# Backend (19 unit, contract, 50-client WS latency, replay, prediction, chat, AI tests)
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-26"
+& "C:\Users\Ayush1\.m2\wrapper\dists\apache-maven-3.10.3-bin\6peav3cc9tsvr1impa9rhdop5n\apache-maven-3.10.3\bin\mvn.cmd" -f e:\KrikBuzz\backend\pom.xml -o test
 
-# Admin login
-curl -X POST http://localhost:8080/api/auth/login `
-  -H "Content-Type: application/json" `
-  -d '{"email":"admin@krikbuzz.live","password":"Admin@12345"}'
+# Frontend type-check & production bundle
+cd e:\KrikBuzz\frontend
+npm run build
 ```
 
-H2 console (in `local` profile): `http://localhost:8080/h2-console`  
-JDBC URL: `jdbc:h2:file:./data/krikbuzz;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;AUTO_SERVER=TRUE`  
-User: `sa`, Password: *(blank)*
+## Required Contract Reference
+| Method | Endpoint | Auth | Notes |
+|---|---|---|---|
+| `GET` | `/api/health` | Public | `{ "status": "ok" }` |
+| `POST` | `/api/auth/signup` | Public | `{ email, password, name }` → `{ token, user }` (always `fan`) |
+| `POST` | `/api/auth/login` | Public | `{ email, password }` → `{ token, user }` |
+| `GET` | `/api/auth/me` | Bearer | Current session user |
+| `GET` | `/api/matches` | Public | Includes live `demo` match |
+| `GET` | `/api/matches/:id/balls?since=<seq>` | Public | Strictly `seq > since`, ascending |
+| `WS` | `/ws?matchId=<id>&since=<seq>` | Public | JSON frames: `ball`, `commentary`, `leaderboard`, `chat`, `innings_summary` |
+| `POST` | `/api/matches/:id/predictions` | Bearer | `{ innings, over, bucket }` (`0-5`, `6-10`, `11+`) |
+| `GET` | `/api/matches/:id/leaderboard` | Public | Live ranked prediction points |
+| `GET` | `/api/matches/:id/predictions/me` | Bearer | Current user's picks |
+| `POST` | `/api/matches/:id/chat` | Bearer | `{ text }` (`429` rate limit, `422` moderation) |
+| `GET` | `/api/matches/:id/chat` | Public | Recent chronological messages |
+| `POST` | `/api/matches/:id/ask` | Public/Bearer | `{ question }` → `{ answer, grounded }` |
+| `GET` | `/api/matches/:id/summaries` | Public | 3-highlight AI innings summaries |
+| `POST` | `/api/matches/:id/simulate` | **Admin only** | `401` unauth, `403` fan |
