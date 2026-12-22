@@ -10,6 +10,8 @@ public class AppProperties {
     private Admin admin = new Admin();
     private Cors cors = new Cors();
     private Simulator simulator = new Simulator();
+    private Llm llm = new Llm();
+    private Chat chat = new Chat();
 
     public Jwt getJwt() {
         return jwt;
@@ -41,6 +43,22 @@ public class AppProperties {
 
     public void setSimulator(Simulator simulator) {
         this.simulator = simulator;
+    }
+
+    public Llm getLlm() {
+        return llm;
+    }
+
+    public void setLlm(Llm llm) {
+        this.llm = llm;
+    }
+
+    public Chat getChat() {
+        return chat;
+    }
+
+    public void setChat(Chat chat) {
+        this.chat = chat;
     }
 
     public static class Jwt {
@@ -142,6 +160,75 @@ public class AppProperties {
 
         public void setBreakTicks(int breakTicks) {
             this.breakTicks = breakTicks;
+        }
+    }
+
+    public static class Llm {
+        private String provider = "gemini";
+        private String apiKey = "";
+        private String baseUrl = "";
+        private String model = "";
+        private int timeoutMs = 5000;
+
+        public String getProvider() {
+            return provider;
+        }
+
+        public void setProvider(String provider) {
+            this.provider = provider;
+        }
+
+        public String getApiKey() {
+            return apiKey;
+        }
+
+        public void setApiKey(String apiKey) {
+            this.apiKey = apiKey;
+        }
+
+        public String getBaseUrl() {
+            return baseUrl;
+        }
+
+        public void setBaseUrl(String baseUrl) {
+            this.baseUrl = baseUrl;
+        }
+
+        public String getModel() {
+            return model;
+        }
+
+        public void setModel(String model) {
+            this.model = model;
+        }
+
+        public int getTimeoutMs() {
+            return timeoutMs;
+        }
+
+        public void setTimeoutMs(int timeoutMs) {
+            this.timeoutMs = timeoutMs;
+        }
+    }
+
+    public static class Chat {
+        private int rateLimitMax = 5;
+        private int rateLimitWindowSeconds = 10;
+
+        public int getRateLimitMax() {
+            return rateLimitMax;
+        }
+
+        public void setRateLimitMax(int rateLimitMax) {
+            this.rateLimitMax = rateLimitMax;
+        }
+
+        public int getRateLimitWindowSeconds() {
+            return rateLimitWindowSeconds;
+        }
+
+        public void setRateLimitWindowSeconds(int rateLimitWindowSeconds) {
+            this.rateLimitWindowSeconds = rateLimitWindowSeconds;
         }
     }
 }

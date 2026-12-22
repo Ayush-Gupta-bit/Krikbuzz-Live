@@ -29,3 +29,12 @@ app:
     match-id: ${SIMULATOR_MATCH_ID:demo}
     interval-ms: ${SIMULATOR_INTERVAL_MS:2500}
     break-ticks: ${SIMULATOR_BREAK_TICKS:3}
+  llm:
+    provider: ${LLM_PROVIDER:gemini}
+    api-key: ${LLM_API_KEY:${GEMINI_API_KEY:${GROQ_API_KEY:}}}
+    base-url: ${LLM_BASE_URL:}
+    model: ${LLM_MODEL:}
+    timeout-ms: ${LLM_TIMEOUT_MS:5000}
+  chat:
+    rate-limit-max: ${CHAT_RATE_LIMIT_MAX:5}
+    rate-limit-window-seconds: ${CHAT_RATE_LIMIT_WINDOW_SECONDS:10}

@@ -24,3 +24,6 @@ app:
     name: Match Admin
   simulator:
     enabled: false
+  llm:
+    provider: none
+    api-key: ""
