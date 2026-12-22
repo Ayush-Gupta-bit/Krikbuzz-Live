@@ -51,14 +51,14 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="auth-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl"
+        className="w-full max-w-md rounded-2xl border border-neutral-800 bg-neutral-950 p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-5 flex items-center justify-between">
@@ -69,13 +69,13 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="rounded-lg p-1.5 text-neutral-400 hover:bg-neutral-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-white"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mb-5 grid grid-cols-2 rounded-xl bg-slate-950 p-1">
+        <div className="mb-5 grid grid-cols-2 rounded-xl border border-neutral-800 bg-black p-1">
           <button
             type="button"
             onClick={() => {
@@ -83,7 +83,7 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
               setError(null);
             }}
             className={`rounded-lg py-2 text-sm font-medium transition ${
-              mode === 'login' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'
+              mode === 'login' ? 'bg-white text-black' : 'text-neutral-400 hover:text-white'
             }`}
           >
             Log in
@@ -95,7 +95,7 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
               setError(null);
             }}
             className={`rounded-lg py-2 text-sm font-medium transition ${
-              mode === 'signup' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'
+              mode === 'signup' ? 'bg-white text-black' : 'text-neutral-400 hover:text-white'
             }`}
           >
             Sign up
@@ -105,7 +105,7 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === 'signup' && (
             <div>
-              <label htmlFor="auth-name" className="mb-1 block text-xs font-medium text-slate-300">
+              <label htmlFor="auth-name" className="mb-1 block text-xs font-medium text-neutral-300">
                 Display name
               </label>
               <input
@@ -115,13 +115,13 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Aarav"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                className="w-full rounded-xl border border-neutral-700 bg-black px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
               />
             </div>
           )}
 
           <div>
-            <label htmlFor="auth-email" className="mb-1 block text-xs font-medium text-slate-300">
+            <label htmlFor="auth-email" className="mb-1 block text-xs font-medium text-neutral-300">
               Email
             </label>
             <input
@@ -132,12 +132,12 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="fan@example.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+              className="w-full rounded-xl border border-neutral-700 bg-black px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
             />
           </div>
 
           <div>
-            <label htmlFor="auth-password" className="mb-1 block text-xs font-medium text-slate-300">
+            <label htmlFor="auth-password" className="mb-1 block text-xs font-medium text-neutral-300">
               Password
             </label>
             <input
@@ -149,14 +149,14 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 6 characters"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+              className="w-full rounded-xl border border-neutral-700 bg-black px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-300"
+              className="rounded-xl border border-neutral-600 bg-neutral-900 px-3.5 py-2.5 text-sm text-neutral-100"
             >
               {error}
             </div>
@@ -165,7 +165,7 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-emerald-500 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 disabled:opacity-50"
+            className="w-full rounded-xl bg-white py-2.5 text-sm font-semibold text-black transition hover:bg-neutral-200 focus:outline-none focus:ring-2 focus:ring-white disabled:opacity-50"
           >
             {submitting ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Create account'}
           </button>

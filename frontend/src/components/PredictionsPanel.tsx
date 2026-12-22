@@ -39,7 +39,6 @@ export function PredictionsPanel({
       .catch(() => {});
   }, [token, match?.id, match?.cycle, leaderboard.length, match?.legalBalls]);
 
-  // Target the next unstarted over
   const targetInnings =
     match?.status === 'INNINGS_BREAK' ? 2 : match?.currentInnings ?? 1;
   const targetOver =
@@ -86,33 +85,33 @@ export function PredictionsPanel({
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
+      <section className="rounded-2xl border border-neutral-800 bg-neutral-950 p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Target className="h-4 w-4 text-emerald-400" />
+            <Target className="h-4 w-4 text-neutral-300" />
             <h2 className="text-sm font-semibold text-white">Predict Next Over</h2>
           </div>
           {canPredict && (
-            <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-emerald-300 tabular-nums">
+            <span className="rounded-full border border-neutral-700 bg-neutral-900 px-2.5 py-0.5 text-xs font-medium text-neutral-200 tabular-nums">
               Inn {targetInnings} · Over {targetOver}
             </span>
           )}
         </div>
-        <p className="mb-3 text-xs text-slate-400">
-          Exact bucket: <strong className="text-emerald-300">+10 pts</strong> · Adjacent bucket:{' '}
-          <strong className="text-amber-300">+3 pts</strong> · Locked as soon as the over begins.
+        <p className="mb-3 text-xs text-neutral-400">
+          Exact bucket: <strong className="text-white">+10 pts</strong> · Adjacent bucket:{' '}
+          <strong className="text-neutral-200">+3 pts</strong> · Locked as soon as the over begins.
         </p>
 
         {!canPredict ? (
-          <div className="rounded-xl bg-slate-950 p-4 text-center text-xs text-slate-400">
+          <div className="rounded-xl border border-neutral-800 bg-black p-4 text-center text-xs text-neutral-500">
             Predictions reopen when the next cycle starts.
           </div>
         ) : alreadyPredicted ? (
-          <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-sm text-emerald-200">
-            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
+          <div className="flex items-center gap-2.5 rounded-xl border border-neutral-600 bg-neutral-900 p-3.5 text-sm text-neutral-100">
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-white" />
             <span>
               Your pick for <strong>Over {targetOver}</strong> is locked:{' '}
-              <strong className="tabular-nums">{alreadyPredicted.bucket} runs</strong>
+              <strong className="tabular-nums text-white">{alreadyPredicted.bucket} runs</strong>
             </span>
           </div>
         ) : (
@@ -123,10 +122,10 @@ export function PredictionsPanel({
                 type="button"
                 disabled={busy}
                 onClick={() => submit(b.value)}
-                className="flex flex-col items-center rounded-xl border border-slate-700 bg-slate-950 px-2 py-3.5 text-center transition hover:border-emerald-500 hover:bg-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-50"
+                className="flex flex-col items-center rounded-xl border border-neutral-700 bg-black px-2 py-3.5 text-center transition hover:border-white hover:bg-neutral-900 focus:outline-none focus:ring-2 focus:ring-white disabled:opacity-50"
               >
                 <span className="tabular-nums text-base font-extrabold text-white">{b.value}</span>
-                <span className="mt-0.5 text-[11px] text-slate-400">{b.hint}</span>
+                <span className="mt-0.5 text-[11px] text-neutral-400">{b.hint}</span>
               </button>
             ))}
           </div>
@@ -136,7 +135,7 @@ export function PredictionsPanel({
           <button
             type="button"
             onClick={onRequireAuth}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500/15 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 py-2 text-xs font-semibold text-neutral-200 transition hover:border-neutral-500 hover:text-white"
           >
             <Lock className="h-3.5 w-3.5" /> Sign in to save your prediction
           </button>
@@ -145,10 +144,10 @@ export function PredictionsPanel({
         {statusMsg && (
           <div
             role="status"
-            className={`mt-3 rounded-xl px-3 py-2 text-xs font-medium ${
+            className={`mt-3 rounded-xl border px-3 py-2 text-xs font-medium ${
               statusMsg.kind === 'ok'
-                ? 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-                : 'border border-red-500/40 bg-red-500/10 text-red-200'
+                ? 'border-neutral-600 bg-neutral-900 text-white'
+                : 'border-neutral-700 bg-black text-neutral-300'
             }`}
           >
             {statusMsg.text}
@@ -157,33 +156,33 @@ export function PredictionsPanel({
       </section>
 
       {myPredictions.length > 0 && (
-        <section className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
-          <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <section className="rounded-2xl border border-neutral-800 bg-neutral-950 p-4">
+          <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-neutral-500">
             Your Picks
           </h3>
           <ul className="space-y-1.5 text-xs">
             {[...myPredictions].reverse().slice(0, 6).map((p) => (
               <li
                 key={p.id}
-                className="flex items-center justify-between rounded-xl bg-slate-950 px-3 py-2"
+                className="flex items-center justify-between rounded-xl border border-neutral-800 bg-black px-3 py-2"
               >
-                <span className="text-slate-300">
+                <span className="text-neutral-300">
                   Inn {p.innings} · Over {p.over} — <strong className="text-white">{p.bucket}</strong>
                 </span>
                 {p.status === 'SCORED' ? (
                   <span
                     className={`tabular-nums font-bold ${
                       (p.pointsAwarded ?? 0) === 10
-                        ? 'text-emerald-400'
+                        ? 'text-white'
                         : (p.pointsAwarded ?? 0) === 3
-                        ? 'text-amber-300'
-                        : 'text-slate-500'
+                        ? 'text-neutral-300'
+                        : 'text-neutral-500'
                     }`}
                   >
                     {p.actualRuns} runs · +{p.pointsAwarded} pts
                   </span>
                 ) : (
-                  <span className="text-slate-500">Pending</span>
+                  <span className="text-neutral-500">Pending</span>
                 )}
               </li>
             ))}
@@ -191,13 +190,13 @@ export function PredictionsPanel({
         </section>
       )}
 
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
+      <section className="rounded-2xl border border-neutral-800 bg-neutral-950 p-4">
         <div className="mb-3 flex items-center gap-2">
-          <Award className="h-4 w-4 text-amber-300" />
+          <Award className="h-4 w-4 text-neutral-300" />
           <h3 className="text-sm font-semibold text-white">Live Leaderboard</h3>
         </div>
         {leaderboard.length === 0 ? (
-          <p className="rounded-xl bg-slate-950 p-4 text-center text-xs text-slate-500">
+          <p className="rounded-xl border border-neutral-800 bg-black p-4 text-center text-xs text-neutral-500">
             No predictions yet this cycle. Be the first on the board!
           </p>
         ) : (
@@ -205,30 +204,30 @@ export function PredictionsPanel({
             {leaderboard.map((entry) => (
               <li
                 key={entry.userId}
-                className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm ${
+                className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-sm ${
                   user?.id === entry.userId
-                    ? 'border border-emerald-500/40 bg-emerald-500/10'
-                    : 'bg-slate-950'
+                    ? 'border-white bg-neutral-900'
+                    : 'border-neutral-800 bg-black'
                 }`}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex min-w-0 items-center gap-3">
                   <span
                     className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ${
                       entry.rank === 1
-                        ? 'bg-amber-400 text-slate-950'
-                        : 'bg-slate-800 text-slate-300'
+                        ? 'bg-white text-black'
+                        : 'bg-neutral-800 text-neutral-300'
                     }`}
                   >
                     {entry.rank}
                   </span>
                   <div className="min-w-0">
                     <p className="truncate font-medium text-white">{entry.name}</p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-neutral-500">
                       {entry.exactHits} exact · {entry.adjacentHits} adj
                     </p>
                   </div>
                 </div>
-                <span className="tabular-nums font-extrabold text-emerald-300">
+                <span className="tabular-nums font-extrabold text-white">
                   {entry.points} pts
                 </span>
               </li>

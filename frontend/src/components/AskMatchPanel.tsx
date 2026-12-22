@@ -103,11 +103,11 @@ export function AskMatchPanel({ matchId }: { matchId: string }) {
   };
 
   return (
-    <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
+    <section className="space-y-4 rounded-2xl border border-neutral-800 bg-neutral-950 p-4">
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-semibold text-white">Ask the Match</h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-neutral-400">
             Strictly grounded in stored ball-by-ball stats. Refuses what data can&apos;t prove.
           </p>
         </div>
@@ -118,8 +118,8 @@ export function AskMatchPanel({ matchId }: { matchId: string }) {
           aria-label={speakAnswers ? 'Mute spoken answers' : 'Read answers aloud'}
           className={`rounded-xl border p-2 transition ${
             speakAnswers
-              ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-              : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-white'
+              ? 'border-white bg-white text-black'
+              : 'border-neutral-700 bg-black text-neutral-400 hover:text-white'
           }`}
         >
           {speakAnswers ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -142,16 +142,16 @@ export function AskMatchPanel({ matchId }: { matchId: string }) {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="Ask about top scorer, wickets, extras…"
-          className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+          className="flex-1 rounded-xl border border-neutral-700 bg-black px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
         />
         <button
           type="button"
           onClick={toggleVoice}
           aria-label={listening ? 'Stop voice input' : 'Ask with voice'}
-          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
+          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition focus:outline-none focus:ring-2 focus:ring-white ${
             listening
-              ? 'animate-pulse border-red-500 bg-red-500 text-white'
-              : 'border-slate-700 bg-slate-950 text-emerald-300 hover:border-emerald-500'
+              ? 'animate-pulse border-white bg-white text-black'
+              : 'border-neutral-700 bg-black text-neutral-300 hover:border-white hover:text-white'
           }`}
         >
           {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -160,7 +160,7 @@ export function AskMatchPanel({ matchId }: { matchId: string }) {
           type="submit"
           disabled={asking || !question.trim()}
           aria-label="Submit question"
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 disabled:opacity-50"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-black transition hover:bg-neutral-200 focus:outline-none focus:ring-2 focus:ring-white disabled:opacity-50"
         >
           <Send className="h-4 w-4" />
         </button>
@@ -173,7 +173,7 @@ export function AskMatchPanel({ matchId }: { matchId: string }) {
             type="button"
             disabled={asking}
             onClick={() => void ask(s)}
-            className="rounded-full border border-slate-700 bg-slate-950 px-3 py-1 text-xs text-slate-300 transition hover:border-emerald-500 hover:text-emerald-300 disabled:opacity-50"
+            className="rounded-full border border-neutral-800 bg-black px-3 py-1 text-xs text-neutral-300 transition hover:border-neutral-500 hover:text-white disabled:opacity-50"
           >
             {s}
           </button>
@@ -183,7 +183,7 @@ export function AskMatchPanel({ matchId }: { matchId: string }) {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-200"
+          className="rounded-xl border border-neutral-600 bg-neutral-900 px-3 py-2 text-xs text-neutral-200"
         >
           {error}
         </div>
@@ -192,16 +192,16 @@ export function AskMatchPanel({ matchId }: { matchId: string }) {
       {entries.length > 0 && (
         <ul className="space-y-2.5">
           {entries.map((item) => (
-            <li key={item.id} className="rounded-xl border border-slate-800 bg-slate-950 p-3.5">
-              <p className="text-xs font-semibold text-slate-400">Q: {item.question}</p>
+            <li key={item.id} className="rounded-xl border border-neutral-800 bg-black p-3.5">
+              <p className="text-xs font-semibold text-neutral-500">Q: {item.question}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-white">{item.answer}</p>
               <div className="mt-2">
                 {item.grounded ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                    <ShieldCheck className="h-3 w-3" /> Grounded in match data
+                  <span className="inline-flex items-center gap-1 rounded-full border border-neutral-700 bg-neutral-900 px-2 py-0.5 text-[11px] font-semibold text-neutral-200">
+                    <ShieldCheck className="h-3 w-3 text-white" /> Grounded in match data
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-neutral-800 bg-neutral-950 px-2 py-0.5 text-[11px] font-semibold text-neutral-400">
                     <ShieldQuestion className="h-3 w-3" /> Refused · Not in stored data
                   </span>
                 )}

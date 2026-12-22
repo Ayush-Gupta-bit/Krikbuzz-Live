@@ -12,13 +12,13 @@ interface ScoreboardProps {
 }
 
 function chipStyle(ball: BallEvent): string {
-  if (ball.isWicket) return 'bg-red-500 text-white border-red-400';
+  if (ball.isWicket) return 'bg-neutral-100 text-black border-white ring-2 ring-neutral-500';
   if (ball.extraType === 'WIDE' || ball.extraType === 'NO_BALL')
-    return 'bg-slate-700 text-amber-300 border-amber-500/40';
-  if (ball.runsBatter === 6) return 'bg-violet-500 text-white border-violet-300';
-  if (ball.runsBatter === 4) return 'bg-amber-400 text-slate-950 border-amber-200';
-  if (ball.runs === 0) return 'bg-slate-800 text-slate-400 border-slate-700';
-  return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+    return 'bg-neutral-900 text-neutral-200 border-neutral-500 border-dashed';
+  if (ball.runsBatter === 6) return 'bg-white text-black border-white';
+  if (ball.runsBatter === 4) return 'bg-neutral-300 text-black border-neutral-200';
+  if (ball.runs === 0) return 'bg-neutral-950 text-neutral-500 border-neutral-800';
+  return 'bg-neutral-800 text-neutral-100 border-neutral-700';
 }
 
 export function chipLabel(ball: BallEvent): string {
@@ -41,12 +41,12 @@ export function Scoreboard({
 }: ScoreboardProps) {
   if (loading && !match) {
     return (
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 animate-pulse">
-        <div className="mb-3 h-4 w-40 rounded bg-slate-800" />
-        <div className="mb-4 h-12 w-48 rounded bg-slate-800" />
+      <section className="animate-pulse rounded-2xl border border-neutral-800 bg-neutral-950 p-5">
+        <div className="mb-3 h-4 w-40 rounded bg-neutral-800" />
+        <div className="mb-4 h-12 w-48 rounded bg-neutral-800" />
         <div className="flex gap-2">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-8 w-8 rounded-full bg-slate-800" />
+            <div key={i} className="h-8 w-8 rounded-full bg-neutral-800" />
           ))}
         </div>
       </section>
@@ -67,28 +67,28 @@ export function Scoreboard({
     <section
       aria-live="polite"
       aria-label="Live match scoreboard"
-      className={`rounded-2xl border bg-gradient-to-br from-slate-900 via-slate-900 to-pitch-900 p-4 shadow-xl sm:p-6 ${
-        wicketFlash ? 'border-red-500 wicket-flash' : 'border-slate-800'
+      className={`rounded-2xl border bg-gradient-to-br from-neutral-900 via-neutral-950 to-black p-4 shadow-2xl sm:p-6 ${
+        wicketFlash ? 'border-white wicket-flash' : 'border-neutral-800'
       }`}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+          <span className="rounded-full border border-neutral-700 bg-neutral-900 px-2.5 py-0.5 text-xs font-semibold text-neutral-200">
             {match.status.replace('_', ' ')}
           </span>
-          <span className="text-xs font-medium text-slate-400">
+          <span className="text-xs font-medium text-neutral-400">
             Innings {match.currentInnings} · Cycle {match.cycle}
           </span>
         </div>
-        <span className="text-xs font-medium text-slate-400">{match.title}</span>
+        <span className="text-xs font-medium text-neutral-400">{match.title}</span>
       </div>
 
       {wicketFlash && (
         <div
           role="alert"
-          className="mb-3 flex items-center gap-2 rounded-xl border border-red-500/50 bg-red-500/15 px-3 py-2 text-sm font-semibold text-red-200"
+          className="mb-3 flex items-center gap-2 rounded-xl border border-white bg-white px-3 py-2 text-sm font-bold text-black"
         >
-          <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
+          <AlertTriangle className="h-4 w-4 shrink-0" />
           <span>
             WICKET! {wicketFlash.dismissedPlayer ?? wicketFlash.batter} ({wicketFlash.wicketType ?? 'out'} b{' '}
             {wicketFlash.bowler})
@@ -98,14 +98,14 @@ export function Scoreboard({
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
             {match.battingTeam} Batting
           </p>
           <div className="mt-0.5 flex items-baseline gap-3">
             <span className="tabular-nums text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               {match.runs}/{match.wickets}
             </span>
-            <span className="tabular-nums text-lg font-medium text-slate-300 sm:text-xl">
+            <span className="tabular-nums text-lg font-medium text-neutral-400 sm:text-xl">
               ({match.overs} / {match.totalOvers} ov)
             </span>
           </div>
@@ -113,32 +113,32 @@ export function Scoreboard({
 
         <div className="flex items-center gap-5">
           <div className="text-right">
-            <p className="text-[11px] uppercase tracking-wider text-slate-400">Run Rate</p>
+            <p className="text-[11px] uppercase tracking-wider text-neutral-500">Run Rate</p>
             <p className="tabular-nums text-xl font-bold text-white">{match.runRate.toFixed(2)}</p>
           </div>
           {match.targetRuns !== null && (
             <div className="text-right">
-              <p className="text-[11px] uppercase tracking-wider text-slate-400">Target</p>
-              <p className="tabular-nums text-xl font-bold text-amber-300">{match.targetRuns}</p>
+              <p className="text-[11px] uppercase tracking-wider text-neutral-500">Target</p>
+              <p className="tabular-nums text-xl font-bold text-neutral-200">{match.targetRuns}</p>
             </div>
           )}
         </div>
       </div>
 
       {runsNeeded !== null && match.status === 'LIVE' && (
-        <p className="mt-2 text-sm font-medium text-amber-200">
-          {match.battingTeam} need <span className="tabular-nums font-bold">{runsNeeded}</span> more run
+        <p className="mt-2 text-sm font-medium text-neutral-300">
+          {match.battingTeam} need <span className="tabular-nums font-bold text-white">{runsNeeded}</span> more run
           {runsNeeded === 1 ? '' : 's'} to win.
         </p>
       )}
       {match.matchResult && (
-        <p className="mt-2 rounded-lg bg-emerald-500/15 px-3 py-1.5 text-sm font-semibold text-emerald-200">
+        <p className="mt-2 rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-sm font-semibold text-white">
           {match.matchResult}
         </p>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-300">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-800 pt-3">
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-neutral-400">
           {match.striker && (
             <span>
               Batter: <strong className="text-white">{match.striker}*</strong>
@@ -146,19 +146,19 @@ export function Scoreboard({
           )}
           {match.nonStriker && (
             <span>
-              Partner: <strong className="text-slate-200">{match.nonStriker}</strong>
+              Partner: <strong className="text-neutral-200">{match.nonStriker}</strong>
             </span>
           )}
           {match.currentBowler && (
             <span>
-              Bowler: <strong className="text-emerald-300">{match.currentBowler}</strong>
+              Bowler: <strong className="text-neutral-200">{match.currentBowler}</strong>
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-1.5" aria-label="Last 6 deliveries">
           {lastSix.length === 0 ? (
-            <span className="text-xs text-slate-500">Waiting for first ball…</span>
+            <span className="text-xs text-neutral-500">Waiting for first ball…</span>
           ) : (
             lastSix.map((b) => (
               <span
@@ -176,9 +176,9 @@ export function Scoreboard({
       </div>
 
       {isAdmin && onSimulate && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3">
-          <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-            <Zap className="h-3.5 w-3.5" /> Admin Bowl:
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-neutral-800 pt-3">
+          <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+            <Zap className="h-3.5 w-3.5 text-white" /> Admin Bowl:
           </span>
           {['0', '1', '4', '6', 'W', 'WD', 'NB'].map((outcome) => (
             <button
@@ -186,7 +186,7 @@ export function Scoreboard({
               type="button"
               disabled={simBusy}
               onClick={() => onSimulate(outcome)}
-              className="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-bold text-white transition hover:border-emerald-500 hover:bg-slate-700 disabled:opacity-50"
+              className="rounded-lg border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-xs font-bold text-white transition hover:border-white hover:bg-neutral-800 disabled:opacity-50"
             >
               {outcome}
             </button>

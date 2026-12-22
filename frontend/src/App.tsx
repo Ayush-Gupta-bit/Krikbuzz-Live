@@ -81,24 +81,24 @@ export default function App() {
   };
 
   const statusBadge = {
-    live: { label: 'LIVE', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', icon: Radio },
-    connecting: { label: 'SYNCING', cls: 'bg-slate-800 text-slate-300 border-slate-700', icon: Activity },
-    reconnecting: { label: 'RECONNECTING', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30', icon: Activity },
-    offline: { label: 'OFFLINE · CACHED', cls: 'bg-red-500/15 text-red-300 border-red-500/30', icon: WifiOff },
+    live: { label: 'LIVE', cls: 'bg-white text-black border-white', icon: Radio },
+    connecting: { label: 'SYNCING', cls: 'bg-neutral-900 text-neutral-300 border-neutral-700', icon: Activity },
+    reconnecting: { label: 'RECONNECTING', cls: 'bg-neutral-800 text-neutral-200 border-neutral-600', icon: Activity },
+    offline: { label: 'OFFLINE · CACHED', cls: 'bg-neutral-900 text-neutral-400 border-neutral-700', icon: WifiOff },
   }[connectionState];
   const StatusIcon = statusBadge.icon;
 
   return (
-    <div className="min-h-screen bg-slate-950 pb-20 lg:pb-8">
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div className="min-h-screen bg-black pb-20 lg:pb-8">
+      <header className="sticky top-0 z-30 border-b border-neutral-800 bg-black/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2.5">
             <img src="/icon.svg" alt="" className="h-8 w-8 rounded-lg" />
             <div>
               <h1 className="text-base font-extrabold leading-none tracking-tight text-white">
-                Krikbuzz <span className="text-emerald-400">Live</span>
+                Krikbuzz <span className="font-semibold text-neutral-400">Live</span>
               </h1>
-              <p className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-400">
+              <p className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-neutral-500">
                 Real-Time Match Centre
               </p>
             </div>
@@ -114,10 +114,10 @@ export default function App() {
 
             {user ? (
               <div className="flex items-center gap-1.5">
-                <span className="hidden items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900 px-3 py-1 text-xs text-slate-200 sm:inline-flex">
-                  <UserCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="hidden items-center gap-1.5 rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1 text-xs text-neutral-200 sm:inline-flex">
+                  <UserCircle2 className="h-3.5 w-3.5 text-neutral-400" />
                   {user.name}
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] uppercase text-emerald-300">
+                  <span className="rounded bg-neutral-800 px-1.5 py-0.5 text-[10px] uppercase text-neutral-300">
                     {user.role}
                   </span>
                 </span>
@@ -125,7 +125,7 @@ export default function App() {
                   type="button"
                   onClick={handleLogout}
                   aria-label="Sign out"
-                  className="rounded-full border border-slate-800 bg-slate-900 p-2 text-slate-300 hover:border-slate-700 hover:text-white"
+                  className="rounded-full border border-neutral-800 bg-neutral-900 p-2 text-neutral-300 hover:border-neutral-600 hover:text-white"
                 >
                   <LogOut className="h-4 w-4" />
                 </button>
@@ -134,7 +134,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="rounded-full bg-emerald-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400"
+                className="rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-black transition hover:bg-neutral-200"
               >
                 Sign in
               </button>
@@ -147,7 +147,7 @@ export default function App() {
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200"
+            className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-2.5 text-xs text-neutral-200"
           >
             {error} — showing last cached match data if available.
           </div>
@@ -216,7 +216,7 @@ export default function App() {
       <nav
         aria-label="Match sections"
         role="tablist"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-800 bg-slate-950/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-800 bg-black/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       >
         <div className="grid grid-cols-4">
           {(
@@ -236,7 +236,7 @@ export default function App() {
                 aria-selected={active}
                 onClick={() => setTab(id)}
                 className={`flex flex-col items-center gap-1 py-2.5 text-[11px] font-semibold transition ${
-                  active ? 'text-emerald-400' : 'text-slate-400 hover:text-slate-200'
+                  active ? 'text-white' : 'text-neutral-500 hover:text-neutral-300'
                 }`}
               >
                 <Icon className="h-5 w-5" />

@@ -9,12 +9,13 @@ interface BallFeedProps {
 }
 
 function badgeClass(ball: BallEvent): string {
-  if (ball.isWicket) return 'bg-red-500 text-white';
-  if (ball.extraType === 'WIDE' || ball.extraType === 'NO_BALL') return 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40';
-  if (ball.runsBatter === 6) return 'bg-violet-500 text-white';
-  if (ball.runsBatter === 4) return 'bg-amber-400 text-slate-950';
-  if (ball.runs === 0) return 'bg-slate-800 text-slate-300';
-  return 'bg-emerald-500/20 text-emerald-300';
+  if (ball.isWicket) return 'bg-white text-black ring-2 ring-neutral-500';
+  if (ball.extraType === 'WIDE' || ball.extraType === 'NO_BALL')
+    return 'bg-neutral-900 text-neutral-200 ring-1 ring-neutral-500';
+  if (ball.runsBatter === 6) return 'bg-white text-black';
+  if (ball.runsBatter === 4) return 'bg-neutral-300 text-black';
+  if (ball.runs === 0) return 'bg-neutral-950 text-neutral-500 ring-1 ring-neutral-800';
+  return 'bg-neutral-800 text-neutral-100';
 }
 
 export function BallFeed({ balls, summaries, loading }: BallFeedProps) {
@@ -27,16 +28,16 @@ export function BallFeed({ balls, summaries, loading }: BallFeedProps) {
           {summaries.map((sum) => (
             <article
               key={`${sum.cycle}-${sum.innings}`}
-              className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4"
+              className="rounded-2xl border border-neutral-700 bg-neutral-900 p-4"
             >
-              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300">
-                <Trophy className="h-4 w-4" />
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-neutral-300">
+                <Trophy className="h-4 w-4 text-white" />
                 <span>Innings {sum.innings} AI Summary · 3 Highlights</span>
               </div>
-              <ul className="space-y-1.5 text-sm text-slate-100">
+              <ul className="space-y-1.5 text-sm text-neutral-100">
                 {sum.highlights.map((h, i) => (
                   <li key={i} className="flex gap-2">
-                    <span className="font-bold text-amber-300">{i + 1}.</span>
+                    <span className="font-bold text-neutral-400">{i + 1}.</span>
                     <span>{h}</span>
                   </li>
                 ))}
@@ -49,13 +50,13 @@ export function BallFeed({ balls, summaries, loading }: BallFeedProps) {
       {loading && ordered.length === 0 ? (
         <div className="space-y-3">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-20 animate-pulse rounded-2xl border border-slate-800 bg-slate-900" />
+            <div key={i} className="h-20 animate-pulse rounded-2xl border border-neutral-800 bg-neutral-950" />
           ))}
         </div>
       ) : ordered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/50 p-8 text-center">
-          <p className="text-sm font-medium text-slate-300">No deliveries yet</p>
-          <p className="mt-1 text-xs text-slate-500">Live balls appear automatically every ~2.5 seconds.</p>
+        <div className="rounded-2xl border border-dashed border-neutral-800 bg-neutral-950 p-8 text-center">
+          <p className="text-sm font-medium text-neutral-300">No deliveries yet</p>
+          <p className="mt-1 text-xs text-neutral-500">Live balls appear automatically every ~2.5 seconds.</p>
         </div>
       ) : (
         <ul className="space-y-2.5" aria-label="Ball-by-ball commentary feed">
@@ -64,10 +65,10 @@ export function BallFeed({ balls, summaries, loading }: BallFeedProps) {
               key={ball.seq}
               className={`rounded-2xl border p-3.5 transition ${
                 ball.isWicket
-                  ? 'border-red-500/40 bg-red-950/25'
+                  ? 'border-neutral-500 bg-neutral-900'
                   : ball.runsBatter >= 4
-                  ? 'border-amber-500/30 bg-slate-900'
-                  : 'border-slate-800 bg-slate-900/80'
+                  ? 'border-neutral-700 bg-neutral-900/90'
+                  : 'border-neutral-800 bg-neutral-950'
               }`}
             >
               <div className="flex items-start gap-3">
@@ -79,7 +80,7 @@ export function BallFeed({ balls, summaries, loading }: BallFeedProps) {
                   >
                     {chipLabel(ball)}
                   </span>
-                  <span className="mt-1 tabular-nums text-[11px] font-medium text-slate-400">
+                  <span className="mt-1 tabular-nums text-[11px] font-medium text-neutral-500">
                     {ball.over - 1}.{ball.ballInOver}
                   </span>
                 </div>
@@ -89,16 +90,16 @@ export function BallFeed({ balls, summaries, loading }: BallFeedProps) {
                     <span className="font-semibold text-white">
                       {ball.bowler} to {ball.batter}
                     </span>
-                    <span className="tabular-nums text-slate-400">
+                    <span className="tabular-nums text-neutral-500">
                       {ball.scoreboard.runs}/{ball.scoreboard.wickets} · #{ball.seq}
                     </span>
                   </div>
 
                   {ball.commentary ? (
-                    <p className="mt-1 text-sm leading-relaxed text-slate-200">{ball.commentary}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-neutral-200">{ball.commentary}</p>
                   ) : (
-                    <p className="mt-1 flex items-center gap-1.5 text-xs italic text-slate-500">
-                      <Sparkles className="h-3.5 w-3.5 text-emerald-500/70" />
+                    <p className="mt-1 flex items-center gap-1.5 text-xs italic text-neutral-500">
+                      <Sparkles className="h-3.5 w-3.5 text-neutral-500" />
                       Generating commentary…
                     </p>
                   )}
