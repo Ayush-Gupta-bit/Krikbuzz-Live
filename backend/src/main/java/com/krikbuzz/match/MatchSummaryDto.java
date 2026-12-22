@@ -1,8 +1,5 @@
 package com.krikbuzz.match;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-
 public record MatchSummaryDto(
         String id,
         String title,
@@ -10,6 +7,7 @@ public record MatchSummaryDto(
         String teamB,
         String battingTeam,
         String status,
+        int cycle,
         int currentInnings,
         int totalOvers,
         Integer targetRuns,
@@ -18,15 +16,13 @@ public record MatchSummaryDto(
         int wickets,
         int legalBalls,
         String overs,
-        double runRate
+        double runRate,
+        String striker,
+        String nonStriker,
+        String currentBowler,
+        String matchResult
 ) {
     public static MatchSummaryDto from(MatchEntity m) {
-        String overs = (m.getLegalBalls() / 6) + "." + (m.getLegalBalls() % 6);
-        double runRate = m.getLegalBalls() == 0
-                ? 0.0
-                : BigDecimal.valueOf(m.getTotalRuns())
-                        .divide(BigDecimal.valueOf(m.getLegalBalls() / 6.0), 2, RoundingMode.HALF_UP)
-                        .doubleValue();
         return new MatchSummaryDto(
                 m.getId(),
                 m.getTitle(),
@@ -34,6 +30,7 @@ public record MatchSummaryDto(
                 m.getTeamB(),
                 m.getBattingTeam(),
                 m.getStatus(),
+                m.getCycle(),
                 m.getCurrentInnings(),
                 m.getTotalOvers(),
                 m.getTargetRuns(),
@@ -41,8 +38,12 @@ public record MatchSummaryDto(
                 m.getTotalRuns(),
                 m.getWickets(),
                 m.getLegalBalls(),
-                overs,
-                runRate
+                ScoreboardCalculator.formatOvers(m.getLegalBalls()),
+                ScoreboardCalculator.calculateRunRate(m.getTotalRuns(), m.getLegalBalls()),
+                m.getStriker(),
+                m.getNonStriker(),
+                m.getCurrentBowler(),
+                m.getMatchResult()
         );
     }
 }

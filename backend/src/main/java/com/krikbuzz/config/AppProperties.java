@@ -9,6 +9,7 @@ public class AppProperties {
     private Jwt jwt = new Jwt();
     private Admin admin = new Admin();
     private Cors cors = new Cors();
+    private Simulator simulator = new Simulator();
 
     public Jwt getJwt() {
         return jwt;
@@ -32,6 +33,14 @@ public class AppProperties {
 
     public void setCors(Cors cors) {
         this.cors = cors;
+    }
+
+    public Simulator getSimulator() {
+        return simulator;
+    }
+
+    public void setSimulator(Simulator simulator) {
+        this.simulator = simulator;
     }
 
     public static class Jwt {
@@ -94,6 +103,45 @@ public class AppProperties {
 
         public void setAllowedOrigins(List<String> allowedOrigins) {
             this.allowedOrigins = allowedOrigins;
+        }
+    }
+
+    public static class Simulator {
+        private boolean enabled = true;
+        private String matchId = "demo";
+        private long intervalMs = 2500L;
+        private int breakTicks = 3;
+
+        public boolean isEnabled() {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+            this.enabled = enabled;
+        }
+
+        public String getMatchId() {
+            return matchId;
+        }
+
+        public void setMatchId(String matchId) {
+            this.matchId = matchId;
+        }
+
+        public long getIntervalMs() {
+            return intervalMs;
+        }
+
+        public void setIntervalMs(long intervalMs) {
+            this.intervalMs = intervalMs;
+        }
+
+        public int getBreakTicks() {
+            return breakTicks;
+        }
+
+        public void setBreakTicks(int breakTicks) {
+            this.breakTicks = breakTicks;
         }
     }
 }

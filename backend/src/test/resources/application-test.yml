@@ -22,3 +22,5 @@ app:
     email: admin@krikbuzz.live
     password: Admin@12345
     name: Match Admin
+  simulator:
+    enabled: false

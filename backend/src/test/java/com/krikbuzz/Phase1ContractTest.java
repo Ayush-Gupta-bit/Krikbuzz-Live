@@ -40,8 +40,8 @@ class Phase1ContractTest {
         mockMvc.perform(get("/api/matches"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.matches[0].id").value("demo"))
-                .andExpect(jsonPath("$.matches[0].overs").value("0.0"))
-                .andExpect(jsonPath("$.matches[0].runRate").value(0.0));
+                .andExpect(jsonPath("$.matches[0].overs").isString())
+                .andExpect(jsonPath("$.matches[0].runRate").isNumber());
     }
 
     @Test
@@ -131,10 +131,12 @@ class Phase1ContractTest {
         String adminToken = objectMapper.readTree(loginResult.getResponse().getContentAsString())
                 .get("token").asText();
 
-        // Phase 1 verifies admin authorization passes (501 until Phase 2 ball engine)
+        // Phase 2: admin authorization passes and simulates a delivery
         mockMvc.perform(post("/api/matches/demo/simulate")
                         .header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isNotImplemented())
-                .andExpect(jsonPath("$.status").value("not_implemented"));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.balls[0].type").value("ball"))
+                .andExpect(jsonPath("$.balls[0].seq").isNumber())
+                .andExpect(jsonPath("$.match.id").value("demo"));
     }
 }
