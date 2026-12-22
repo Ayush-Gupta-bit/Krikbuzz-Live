@@ -54,7 +54,7 @@ export function useLiveMatch(matchId: string) {
   );
 
   // Sync initial REST data (scorecard, leaderboard, chat, summaries)
-  const refreshMetadata = useCallback(async () => {
+  const refreshMetadata = useCallback(async (): Promise<MatchSummary | null> => {
     try {
       const [m, lb, chat, sums] = await Promise.all([
         api.getMatch(matchId),
@@ -68,6 +68,7 @@ export function useLiveMatch(matchId: string) {
       setSummaries(sums.summaries);
       setError(null);
       setLoading(false);
+      return m;
     } catch (err) {
       setLoading(false);
       if (!navigator.onLine) {
@@ -75,12 +76,9 @@ export function useLiveMatch(matchId: string) {
       } else {
         setError(err instanceof Error ? err.message : 'Unable to reach server');
       }
+      return null;
     }
   }, [matchId]);
-
-  useEffect(() => {
-    void refreshMetadata();
-  }, [refreshMetadata]);
 
   // Persist snapshot for offline PWA viewing
   useEffect(() => {
@@ -219,7 +217,8 @@ export function useLiveMatch(matchId: string) {
         }
         if (closedByEffect) return;
         setConnectionState(navigator.onLine ? 'reconnecting' : 'offline');
-        const delay = Math.min(1000 * Math.pow(1.6, reconnectAttemptRef.current), 10000);
+        const jitter = Math.random() * 400;
+        const delay = Math.min(1000 * Math.pow(1.6, reconnectAttemptRef.current) + jitter, 10000);
         reconnectAttemptRef.current += 1;
         reconnectTimer = window.setTimeout(connect, delay);
       };
@@ -227,6 +226,17 @@ export function useLiveMatch(matchId: string) {
       ws.onerror = () => {
         ws?.close();
       };
+    };
+
+    const bootstrap = async () => {
+      const m = await refreshMetadata();
+      if (closedByEffect) return;
+      // On a fresh device (no cached lastSeq), start from the last 30 deliveries instead of
+      // downloading hundreds of old demo balls. Reconnecting devices still replay every missed ball.
+      if (lastSeqRef.current === 0 && m && m.lastSeq > 30) {
+        lastSeqRef.current = m.lastSeq - 30;
+      }
+      connect();
     };
 
     const handleOnline = () => {
@@ -242,7 +252,7 @@ export function useLiveMatch(matchId: string) {
 
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
-    connect();
+    void bootstrap();
 
     return () => {
       closedByEffect = true;

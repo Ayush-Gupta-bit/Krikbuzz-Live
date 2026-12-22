@@ -30,8 +30,8 @@ import org.springframework.web.util.UriComponentsBuilder;
 public class MatchWebSocketHandler extends TextWebSocketHandler {
 
     private static final Logger log = LoggerFactory.getLogger(MatchWebSocketHandler.class);
-    private static final int SEND_TIME_LIMIT_MS = 5_000;
-    private static final int BUFFER_SIZE_LIMIT_BYTES = 128 * 1024;
+    private static final int SEND_TIME_LIMIT_MS = 15_000;
+    private static final int BUFFER_SIZE_LIMIT_BYTES = 2 * 1024 * 1024;
     private static final String PONG_PAYLOAD = "{\"type\":\"pong\"}";
 
     private final WsSessionRegistry registry;
