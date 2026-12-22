@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/krikbuzz}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME:krikbuzz}
+    password: ${DB_PASSWORD:krikbuzz}
+  h2:
+    console:
+      enabled: false
